@@ -25,16 +25,16 @@
   <p class="updated">Last updated: November 2026</p>
 
   <h2>1. Introduction</h2>
-  <p>CBT Therapy ("the app") is a local-first CBT (Cognitive Behavioural Therapy) self-help app for Android, developed and operated by an independent developer. This Privacy Policy explains what information the app processes, where it is stored, what — if anything — leaves your device, and what controls you have. It applies to the app itself and to the small backend service described in Section 4, which exists solely to support the app's optional AI feature.</p>
+  <p>CBT Therapy ("the app") is a local-first CBT (Cognitive Behavioral Therapy) self-help app for Android, developed and operated by an independent developer. This Privacy Policy explains what information the app processes, where it is stored, what — if anything — leaves your device, and what controls you have. It applies to the app itself and to the small backend service described in Section 4, which exists solely to support the app's optional AI feature.</p>
 
   <h2>2. Information We Collect</h2>
   <p>CBT Therapy has no user accounts, no sign-in, and no server-side database of its own for your personal content. There are three categories of information relevant to this policy:</p>
   <ul>
     <li><strong>Information you enter</strong> — the reflections, check-ins, and records described in Section 3, which you type or select directly into the app.</li>
     <li><strong>Information stored locally on your device</strong> — everything in the bullet above, plus your app settings (language, theme, reminder times, app-lock preference), all kept in a private, app-only database and settings file on your device (see Section 7).</li>
-    <li><strong>Information sent to an external service</strong> — this happens in exactly two situations: (a) you explicitly use the optional AI assistance feature (Section 4), or (b) you browse or open something in the YouTube Video Library (Section 10). No other feature in the app sends anything anywhere.</li>
+    <li><strong>Information sent to an external service</strong> — this happens when: (a) you explicitly use the optional AI assistance feature (Section 4); (b) you browse or open something in the YouTube Video Library (Section 10); (c) basic, non-content app-usage analytics and crash reports are sent automatically via Firebase (Section 5); or (d) you subscribe to CBT Therapy Pro, in which case your purchase is processed via Google Play and our subscription-management provider, RevenueCat (Section 11). No other feature in the app sends anything anywhere.</li>
   </ul>
-  <p>We do not claim the app collects zero data of any kind — it is honest to say that nothing you type is collected, retained, or visible to us unless one of those two specific, user-initiated actions above occurs.</p>
+  <p>We do not claim the app collects zero data of any kind. Nothing you type — your journal, mood entries, Thought Records, or any other reflection — is collected, retained, or visible to us unless you explicitly export it or submit specific text to the optional AI feature. Basic, non-content usage analytics and crash reports are the one exception that happens automatically; see Section 5 for exactly what that does and does not include.</p>
 
   <h2>3. Personal and Reflection Data</h2>
   <p>Depending on which tools you use, CBT Therapy can store the following on your device, in a local, private database:</p>
@@ -45,7 +45,7 @@
     <li>Journal entries</li>
     <li>Evidence Examination entries</li>
     <li>CBT Reality Lab experiments (predictions and outcomes)</li>
-    <li>My Pattern Map data (the same reflections above, viewed as Situation → Thought → Emotion → Behaviour → Outcome)</li>
+    <li>My Pattern Map data (the same reflections above, viewed as Situation → Thought → Emotion → Behavior → Outcome)</li>
     <li>Habits and habit completions</li>
     <li>Guided Program progress</li>
     <li>Saved AI results (only the ones you choose to save — see Section 4)</li>
@@ -63,22 +63,28 @@
   <ul>
     <li><strong>You choose what is sent.</strong> Only the exact text you explicitly select and confirm sending is transmitted — never your full journal, mood history, or any other saved content you haven't specifically chosen for that request. Each request is capped at 4,000 characters.</li>
     <li><strong>Architecture.</strong> Your device does not talk to OpenAI directly. It sends your selected text to our own small backend service (a Cloudflare Worker that we operate), which forwards it to OpenAI's API for processing and returns the result to the app. The real OpenAI API key lives only on our backend and is never present in the app or its installed package.</li>
-    <li><strong>What our backend does with your request.</strong> Our backend does not write your request or OpenAI's response to any database or log. The only thing it stores is a short-lived rate-limit counter keyed to a hashed version of your IP address (not your text), which automatically expires. If a request to OpenAI fails, our backend logs only the error type and status code for debugging — never the content of your request or OpenAI's reply.</li>
+    <li><strong>What our backend does with your request.</strong> Our backend does not write your request or OpenAI's response to any database or log. What it does store, to enforce fair-use limits, is: a short-lived rate-limit counter keyed to a hashed version of your IP address (not your text); and a usage counter for your current subscription tier (Free, Weekly, or Lifetime), keyed to an anonymous, randomly-generated install ID stored on your device — not your name, email, Google account, or any other personal or device identifier. Both counters automatically expire and contain only a number, never your text. Reinstalling the app, or clearing its storage, generates a new install ID and resets that counter. If a request to OpenAI fails, our backend logs only the error type and status code for debugging — never the content of your request or OpenAI's reply.</li>
     <li><strong>What OpenAI does with it.</strong> OpenAI, a third-party AI provider, processes the text you send under its own applicable terms and privacy/data-handling policies, which govern what happens on OpenAI's side once it receives your request. We do not control OpenAI's retention practices and encourage you to review OpenAI's own policies if you want details beyond what we can verify here.</li>
     <li><strong>What the app stores afterward.</strong> The AI's response is shown to you in the app. It is saved to your local device database only if you choose to save it; otherwise it is not retained anywhere by the app.</li>
     <li><strong>Turning it off.</strong> You can disable AI assistance at any time in Settings. Every other tool in the app works fully offline, with or without this feature.</li>
   </ul>
 
   <h2>5. Device and Technical Information</h2>
-  <p>CBT Therapy does not include any analytics SDK, crash-reporting SDK, advertising SDK, or device-telemetry SDK of any kind. We do not collect device identifiers, advertising IDs, usage analytics, or crash reports. The app's only third-party network-facing libraries are a plain HTTP client used for the AI proxy calls described in Section 4, and an image-loading library used only to display YouTube thumbnails as described in Section 10.</p>
+  <p>CBT Therapy uses Firebase Analytics and Firebase Crashlytics (both provided by Google) to understand basic app usage and to help us find and fix bugs. Specifically:</p>
+  <ul>
+    <li><strong>Firebase Analytics</strong> records usage events such as when the app is opened, which screens are viewed, and whether onboarding, purchase, or rating flows are completed. It does not receive the content of your journal, mood entries, Thought Records, assessment answers, or any other reflection you record.</li>
+    <li><strong>Firebase Crashlytics</strong> automatically sends a report when the app crashes or encounters a handled error. A report contains technical details such as app version, device model, and a stack trace, and whether you are a Pro subscriber — never the content you've recorded.</li>
+  </ul>
+  <p>Both services run through Google's own infrastructure and may process standard device and technical identifiers as part of how they operate; see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for how Google itself handles that data. CBT Therapy does not currently offer an in-app option to turn these two services off. The app's other third-party network-facing libraries are a plain HTTP client used for the AI proxy calls described in Section 4, and an image-loading library used only to display YouTube thumbnails as described in Section 10.</p>
 
   <h2>6. Permissions</h2>
   <p>CBT Therapy requests the following Android permissions, and no others:</p>
   <ul>
-    <li><strong>Internet access and network state</strong> — used only for the two features described in Section 4 (AI assistance) and Section 10 (YouTube Video Library thumbnails and external playback). No other feature requires or uses internet access.</li>
+    <li><strong>Internet access and network state</strong> — used for the optional features described in Section 4 (AI assistance) and Section 10 (YouTube Video Library thumbnails and external playback), for the Firebase Analytics/Crashlytics and RevenueCat services described in Sections 5 and 11, and to check Google Play billing status. No other feature requires or uses internet access.</li>
     <li><strong>Notifications</strong> — used only if you turn on the optional reminder feature, and the system permission is requested only at that point, never on first launch. Reminder notifications never reveal what you've recorded.</li>
     <li><strong>Biometric authentication</strong> — used only if you turn on the optional App Lock feature, to gate access to the app using your device's own fingerprint, face, or PIN/pattern unlock. CBT Therapy never receives, sees, or stores your biometric data or device credential itself — that is handled entirely by the Android operating system.</li>
     <li><strong>Foreground service (media playback)</strong> — used to keep bundled audio playing with lock-screen/notification controls while you use other apps. It does not involve any network access on its own.</li>
+    <li><strong>In-app billing</strong> (<code>com.android.vending.BILLING</code>) — used only if you choose to view or purchase CBT Therapy Pro, via Google Play's billing system and our subscription-management provider, RevenueCat (Section 11).</li>
   </ul>
 
   <h2>7. Data Storage and Security</h2>
@@ -108,8 +114,10 @@
     <li><strong>OpenAI</strong> — processes text you explicitly submit through the optional AI assistance feature, via our backend proxy, as described in Section 4. See <a href="https://openai.com/policies/" target="_blank" rel="noopener">OpenAI's own policies</a> for their data-handling practices.</li>
     <li><strong>Google / YouTube</strong> — serves video thumbnail images and hosts the videos you may choose to open externally, as described in Section 10. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
     <li><strong>Our own backend proxy</strong> (a Cloudflare Worker we operate) — relays AI requests to OpenAI as described in Section 4. It does not log or store your request content.</li>
+    <li><strong>Firebase Analytics and Crashlytics</strong> (Google) — basic, non-content app-usage analytics and crash reporting, as described in Section 5. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+    <li><strong>RevenueCat</strong> — processes your purchase and subscription status if you buy CBT Therapy Pro, so your entitlement works correctly across devices. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.</li>
   </ul>
-  <p>CBT Therapy does not include any analytics, advertising, or crash-reporting SDK from any other third party.</p>
+  <p>CBT Therapy does not use advertising, or any third-party SDK beyond those listed above.</p>
 
   <h2>12. Children's Privacy</h2>
   <p>CBT Therapy is a general self-help app and is not specifically directed at children. We do not knowingly design the app to collect personal information from children, and the app itself collects no personal information from any user, of any age, beyond what that person chooses to type into their own local entries. If you believe a child has used the app's optional AI or YouTube features in a way that concerns you, you can review and delete all local data at any time (Section 13), and we encourage a parent or guardian to supervise use of those optional, internet-connected features.</p>
