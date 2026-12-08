@@ -22,7 +22,7 @@
 
 <main>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: November 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <h2>1. Introduction</h2>
   <p>CBT Therapy ("the app") is a local-first CBT (Cognitive Behavioral Therapy) self-help app for Android, developed and operated by an independent developer. This Privacy Policy explains what information the app processes, where it is stored, what — if anything — leaves your device, and what controls you have. It applies to the app itself and to the small backend service described in Section 4, which exists solely to support the app's optional AI feature.</p>
@@ -30,7 +30,7 @@
   <h2>2. Information We Collect</h2>
   <p>CBT Therapy has no user accounts, no sign-in, and no server-side database of its own for your personal content. There are three categories of information relevant to this policy:</p>
   <ul>
-    <li><strong>Information you enter</strong> — the reflections, check-ins, and records described in Section 3, which you type or select directly into the app.</li>
+    <li><strong>Information you enter</strong> — the reflections, check-ins, and records described in Section 3, which you type, select, or dictate using optional on-device voice typing (Section 6) directly into the app.</li>
     <li><strong>Information stored locally on your device</strong> — everything in the bullet above, plus your app settings (language, theme, reminder times, app-lock preference), all kept in a private, app-only database and settings file on your device (see Section 7).</li>
     <li><strong>Information sent to an external service</strong> — this happens when: (a) you explicitly use the optional AI assistance feature (Section 4); (b) you browse or open something in the YouTube Video Library (Section 10); (c) basic, non-content app-usage analytics and crash reports are sent automatically via Firebase (Section 5); or (d) you subscribe to CBT Therapy Pro, in which case your purchase is processed via Google Play and our subscription-management provider, RevenueCat (Section 11). No other feature in the app sends anything anywhere.</li>
   </ul>
@@ -83,6 +83,7 @@
     <li><strong>Internet access and network state</strong> — used for the optional features described in Section 4 (AI assistance) and Section 10 (YouTube Video Library thumbnails and external playback), for the Firebase Analytics/Crashlytics and RevenueCat services described in Sections 5 and 11, and to check Google Play billing status. No other feature requires or uses internet access.</li>
     <li><strong>Notifications</strong> — used only if you turn on the optional reminder feature, and the system permission is requested only at that point, never on first launch. Reminder notifications never reveal what you've recorded.</li>
     <li><strong>Biometric authentication</strong> — used only if you turn on the optional App Lock feature, to gate access to the app using your device's own fingerprint, face, or PIN/pattern unlock. CBT Therapy never receives, sees, or stores your biometric data or device credential itself — that is handled entirely by the Android operating system.</li>
+    <li><strong>Microphone</strong> — used only for the optional voice typing feature, and requested only the first time you tap the microphone button in a text box, never on first launch. Speech is converted to text entirely on your device by Android's built-in on-device speech recognizer. Your voice is never recorded to a file, never stored, and never sent to us, to Google, or to any other server; only the resulting text is placed into the box you are writing in, where it is treated exactly like text you typed. If your device does not support on-device speech recognition, the microphone button is not shown at all. You can withdraw microphone access at any time in your device's Settings &gt; Apps &gt; CBT Therapy &gt; Permissions.</li>
     <li><strong>Foreground service (media playback)</strong> — used to keep bundled audio playing with lock-screen/notification controls while you use other apps. It does not involve any network access on its own.</li>
     <li><strong>In-app billing</strong> (<code>com.android.vending.BILLING</code>) — used only if you choose to view or purchase CBT Therapy Pro, via Google Play's billing system and our subscription-management provider, RevenueCat (Section 11).</li>
   </ul>
@@ -129,7 +130,7 @@
     <li><strong>Export</strong> — you can save a full copy of your local data to a file you choose (Section 8).</li>
     <li><strong>Import</strong> — you can restore or merge in a previously exported file (Section 8).</li>
     <li><strong>Delete</strong> — you can permanently erase all app data from your device at any time from Settings. Because there is no server-side copy, this deletes it completely on our end too — there is nothing left for us to retain, because we never had it.</li>
-    <li><strong>Disable optional features</strong> — AI assistance, reminders, and App Lock can each be turned off independently in Settings.</li>
+    <li><strong>Disable optional features</strong> — AI assistance, reminders, and App Lock can each be turned off independently in Settings. Voice typing is never active unless you tap the microphone, and you can revoke microphone access at any time in your device's own app permission settings.</li>
   </ul>
   <p>One limit we want to be upfront about: once text you've submitted to the AI feature has been processed by OpenAI (Section 4), or once you've opened a video on YouTube (Section 10), we cannot delete or control any information those external services may separately retain under their own policies — our Delete All tool only ever affected what was stored locally in the first place.</p>
 
